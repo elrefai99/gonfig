@@ -1,7 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"github.com/elrefai99/gonfig/cmd"
+)
 
 func main() {
-	fmt.Println("hi all")
+	cmd.Execute()
 }
