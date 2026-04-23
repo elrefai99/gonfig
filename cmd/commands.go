@@ -3,7 +3,6 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"os"
 
 	"github.com/spf13/cobra"
@@ -14,8 +13,9 @@ var port int
 var serveCmd = &cobra.Command{
 	Use:   "serve",
 	Short: "start server",
-	Run: func(cmd *cobra.Command, args []string) {
+	RunE: func(cmd *cobra.Command, args []string) error {
 		fmt.Println("test command", port)
+		return nil
 	},
 }
 
@@ -24,23 +24,23 @@ func getCommands() *cobra.Command {
 		Use:   "get <config-file>",
 		Short: "get value from json file",
 		Args:  cobra.ExactArgs(1),
-		Run: func(cmd *cobra.Command, args []string) {
+		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "data/" + args[0] + ".json"
 			data, err := os.ReadFile(path)
 			if err != nil {
-				log.Fatal(err)
-				return
+				return err
 			}
 
 			var body any
 			err = json.Unmarshal(data, &body)
 			if err != nil {
-				log.Fatal(err)
-				return
+				return err
 			}
 
 			pretty, _ := json.MarshalIndent(body, "", "  ")
 			fmt.Println(string(pretty))
+
+			return nil
 		},
 	}
 
